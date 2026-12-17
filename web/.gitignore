@@ -1,0 +1,4 @@
+# Web local secrets & environment files
+.env
+.env.*
+*.local

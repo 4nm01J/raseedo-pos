@@ -1,0 +1,11 @@
+# Flutter-related
+**/Flutter/ephemeral/
+**/Pods/
+
+# Xcode-related
+**/dgph
+**/xcuserdata/
+
+# Google Services / OAuth config
+Runner/GoogleService-Info.plist
+**/GoogleService-Info.plist
