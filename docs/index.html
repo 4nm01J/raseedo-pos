@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raseedo — Cash Memo & POS Print | Offline-First Retail Billing App</title>
+  <meta name="description" content="Raseedo is an offline-first retail billing, inventory, Bluetooth ESC/POS thermal printing, and UPI QR invoicing app built with Flutter & SQLite by Anmol Jaisinghani." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="./index.html" class="brand">
+      <img src="./assets/logo.png" alt="Raseedo POS Logo" class="brand-logo" />
+      <span>Raseedo<span class="brand-sub">Cash Memo &amp; POS Print</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="./index.html" class="nav-link active">Home</a>
+      <a href="./terms.html" class="nav-link">Terms &amp; Conditions</a>
+      <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+      <a href="./contact.html" class="nav-link">Contact</a>
+    </nav>
+
+    <a href="./contact.html" class="nav-cta nav-cta-desktop">
+      Contact Developer
+    </a>
+
+    <button id="menuToggle" class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+    <a href="./index.html" class="nav-link active">Home</a>
+    <a href="./terms.html" class="nav-link">Terms &amp; Conditions</a>
+    <a href="./privacy.html" class="nav-link">Privacy Policy</a>
+    <a href="./contact.html" class="nav-link">Contact</a>
+    <a href="https://wa.me/919685227036?text=Hello%20Anmol%2C%20I%20would%20like%20to%20know%20more%20about%20Raseedo%20POS." target="_blank" rel="noopener noreferrer" class="btn btn-emerald mobile-menu-cta">WhatsApp Developer</a>
+  </nav>
+</header>
+<main>
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="badge-dot"></span>100% Offline-First Retail POS</span>
+      <h1>Fast Retail Billing, <span>Thermal Printing</span> &amp; Smart Shop Analytics.</h1>
+      <p class="hero-desc">
+        <strong>Raseedo (Cash Memo &amp; POS Print)</strong> is a production-ready Flutter &amp; SQLite Point-of-Sale app engineered for everyday retail counters — featuring 58mm/80mm Bluetooth thermal receipts, A4 PDFs with dynamic bill-amount UPI QR codes, 1-tap WhatsApp dues reminders, and optional Google Drive backup.
+      </p>
+      <div class="hero-actions">
+        <a href="#features" class="btn btn-primary">Explore Features</a>
+        <a href="./contact.html" class="btn btn-secondary">Contact Developer</a>
+        <a href="https://github.com/4nm01j/raseedo-pos" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Repo</a>
+      </div>
+      <div class="hero-meta">
+        <span>&#10003; Zero API keys for offline billing</span>
+        <span>&#10003; 58mm &amp; 80mm ESC/POS</span>
+        <span>&#10003; Built by Anmol Jaisinghani</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="device-frame">
+        <img src="./assets/screenshots/06_sales_dashboard_revenue.jpg" alt="Raseedo Sales Dashboard Revenue Graph" />
+        <div class="device-caption">Live Sales Dashboard</div>
+      </div>
+      <div class="device-frame" style="margin-top:24px;">
+        <img src="./assets/screenshots/09_thermal_receipt_print.jpg" alt="Raseedo Printed Thermal Receipt" />
+        <div class="device-caption">58mm / 80mm Thermal Print</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key Specs Bar -->
+<section class="specs-strip">
+  <div class="container specs-grid">
+    <div class="spec-item">
+      <div class="spec-label">Architecture</div>
+      <div class="spec-val">100% Offline SQLite</div>
+      <div class="spec-sub">Local <code>products.db</code> with fast search</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Dual Printing</div>
+      <div class="spec-val">Thermal + A4 PDF</div>
+      <div class="spec-sub">58mm (32-char) &amp; 80mm (48-char)</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Payments &amp; Dues</div>
+      <div class="spec-val">Dynamic UPI QR</div>
+      <div class="spec-sub">Exact bill QR + 1-tap WhatsApp</div>
+    </div>
+    <div class="spec-item">
+      <div class="spec-label">Cloud Sync</div>
+      <div class="spec-val">Google Drive API v3</div>
+      <div class="spec-sub">Auto-restore DB &amp; shop profile</div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">What Raseedo Does</span>
+      <h2>Everything a retail counter needs — without internet dependency.</h2>
+      <p>Designed for speed during rush hours, Raseedo handles billing, inventory, receipts, customer dues, and analytics in one clean dark-mode interface.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="card">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>
+        </div>
+        <h3>Fast POS Billing &amp; Split View</h3>
+        <p>Instant product search, quick-add custom items, editable bills anytime, and a toggleable Mobile Split View alongside responsive Tablet &amp; Desktop layouts.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <h3>Product Catalog &amp; Live Inventory</h3>
+        <p>Add single items or Bulk Add multiple products at once. Attach gallery photos or auto-fetch product thumbnails, with toggleable stock deduction &amp; out-of-stock tracking.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        </div>
+        <h3>Bluetooth Thermal &amp; A4 PDF Print</h3>
+        <p>Direct Bluetooth ESC/POS printing for 58mm (32-char) &amp; 80mm (48-char) printers with 1-tap system print fallback, plus branded A4 PDF invoices with amount-in-words.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon emerald">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>
+        </div>
+        <h3>Dynamic UPI QR &amp; WhatsApp Dues</h3>
+        <p>Auto-generates exact bill-amount UPI QR codes on invoices. Send 1-tap WhatsApp reminders (Bill + Auto Msg, PDF Only, or Message Only) using the device contact picker.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Pending Dues &amp; Bill History</h3>
+        <p>Track settled Revenue vs. Pending balances, filter bills by All, Today, Week, or Month, manage customer profiles, mark dues paid in one tap, and configure auto-cleanup.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon emerald">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <h3>Live Sales Dashboard</h3>
+        <p>Real-time Today, Weekly, and Monthly KPIs, interactive Revenue Graph (7D / 8W / 6M), Most Sold Products &amp; Price Variants leaderboard, and daily sales breakdown.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+        </div>
+        <h3>Local &amp; Google Drive Backup</h3>
+        <p>Export, import, or share local SQLite <code>.db</code> backups anytime, plus optional Google Drive API v3 sync (Only Pending or All Bills) with automatic profile &amp; logo restore on reinstall.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3>Minimalist Dark Fintech UI</h3>
+        <p>High-contrast slate-dark interface engineered for low eye strain during long retail shifts, complete with first-launch business onboarding and a built-in interactive App Guide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Simple 3-Step Workflow</span>
+      <h2>Go from install to printing your first cash memo in minutes.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Set Up Business Profile</h3>
+        <p>Enter your Shop Name, Address, Phone Number, optional UPI ID, and custom Shop Logo during first-launch onboarding — or restore an existing backup in one tap.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Add Products &amp; Bill Fast</h3>
+        <p>Add single or bulk catalog items with prices and optional stock counts. Tap products to build a bill, choose Paid or Pending, and attach customer contact details.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Print, Share &amp; Auto-Backup</h3>
+        <p>Print instantly on 58mm/80mm Bluetooth thermal printers, share A4 PDF + UPI QR via WhatsApp, and keep your SQLite database safe locally or on Google Drive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Screenshots Gallery -->
+<section id="screenshots" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Real App Preview</span>
+      <h2>See Raseedo in daily retail action.</h2>
+      <p>Filter by module or click any screenshot to inspect it full-size.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Screenshot categories">
+      <button type="button" class="filter-btn active" data-filter="all">All Screens (9)</button>
+      <button type="button" class="filter-btn" data-filter="catalog">Catalog &amp; History</button>
+      <button type="button" class="filter-btn" data-filter="dues">Dues, UPI QR &amp; Print</button>
+      <button type="button" class="filter-btn" data-filter="analytics">Sales Analytics</button>
+    </div>
+
+    <p class="mobile-swipe-hint">Swipe left/right to browse all screens &rarr;</p>
+    <div class="gallery-grid">
+      <button type="button" class="shot-card" data-cat="catalog" data-title="Manage Products & Live Stock" data-caption="Searchable catalog with Total, In Stock, and Out of Stock counters plus product thumbnails.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/01_manage_products.jpg" alt="Manage Products & Live Stock" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Manage Products & Live Stock</h3>
+          <p>Searchable catalog with Total, In Stock, and Out of Stock counters plus product thumbnails.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="catalog" data-title="Single & Bulk Add Catalog" data-caption="Add individual items with photos or bulk-add multiple products in a single step.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/02_add_to_catalog.jpg" alt="Single & Bulk Add Catalog" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Single & Bulk Add Catalog</h3>
+          <p>Add individual items with photos or bulk-add multiple products in a single step.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="catalog" data-title="Bill History & Cloud Sync" data-caption="Revenue & Pending overview with All / Today / Week / Month filters and Google Drive sync badge.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/03_bill_history.jpg" alt="Bill History & Cloud Sync" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Bill History & Cloud Sync</h3>
+          <p>Revenue & Pending overview with All / Today / Week / Month filters and Google Drive sync badge.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="dues" data-title="Pending Customers Manager" data-caption="Track unpaid customer balances with 1-tap WhatsApp reminders and Mark as Paid actions.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/04_pending_customers.jpg" alt="Pending Customers Manager" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Pending Customers Manager</h3>
+          <p>Track unpaid customer balances with 1-tap WhatsApp reminders and Mark as Paid actions.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="dues" data-title="A4 PDF + Dynamic UPI QR + WhatsApp" data-caption="Auto-generated A4 invoice featuring a Scan & Pay bill-amount UPI QR and pre-filled reminder.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/05_whatsapp_pdf_upi_qr.jpg" alt="A4 PDF + Dynamic UPI QR + WhatsApp" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>A4 PDF + Dynamic UPI QR + WhatsApp</h3>
+          <p>Auto-generated A4 invoice featuring a Scan & Pay bill-amount UPI QR and pre-filled reminder.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="dues" data-title="Live ESC/POS Thermal Print" data-caption="Crisp 58mm & 80mm Bluetooth thermal cash memo with aligned QTY, Price, and Grand Total.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/09_thermal_receipt_print.jpg" alt="Live ESC/POS Thermal Print" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Live ESC/POS Thermal Print</h3>
+          <p>Crisp 58mm & 80mm Bluetooth thermal cash memo with aligned QTY, Price, and Grand Total.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="analytics" data-title="Revenue KPIs & Trend Graph" data-caption="Real-time Today, Weekly, and Monthly sales cards with interactive 7D, 8W, and 6M trend charts.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/06_sales_dashboard_revenue.jpg" alt="Revenue KPIs & Trend Graph" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Revenue KPIs & Trend Graph</h3>
+          <p>Real-time Today, Weekly, and Monthly sales cards with interactive 7D, 8W, and 6M trend charts.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="analytics" data-title="Top Products & Price Variants" data-caption="Leaderboard tracking exact product and price combinations ranked by highest quantity sold.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/07_sales_dashboard_top_products.jpg" alt="Top Products & Price Variants" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Top Products & Price Variants</h3>
+          <p>Leaderboard tracking exact product and price combinations ranked by highest quantity sold.</p>
+        </div>
+      </button>
+      <button type="button" class="shot-card" data-cat="analytics" data-title="Pending Dues & Daily Breakdown" data-caption="Customer-wise pending tracker alongside day-by-day bill count, items sold, and revenue.">
+        <div class="shot-thumb">
+          <img src="./assets/screenshots/08_sales_dashboard_daily_breakdown.jpg" alt="Pending Dues & Daily Breakdown" loading="lazy" />
+        </div>
+        <div class="shot-body">
+          <h3>Pending Dues & Daily Breakdown</h3>
+          <p>Customer-wise pending tracker alongside day-by-day bill count, items sold, and revenue.</p>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Developer Branding CTA -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="dev-banner">
+      <div class="dev-info">
+        <span class="badge" style="margin-bottom:12px;">Developer &amp; App Branding</span>
+        <h2>Built &amp; Maintained by Anmol Jaisinghani</h2>
+        <p>Need a custom retail POS setup, Bluetooth thermal printer integration, or support for Raseedo? Reach out directly by phone or WhatsApp.</p>
+        <div class="dev-meta">
+          <span>Developer: Anmol Jaisinghani</span>
+          <span>Phone / WhatsApp: +91 96852 27036</span>
+        </div>
+      </div>
+      <div class="dev-actions">
+        <a href="tel:+919685227036" class="btn btn-primary">Call 9685227036</a>
+        <a href="https://wa.me/919685227036?text=Hello%20Anmol%2C%20I%20would%20like%20to%20know%20more%20about%20Raseedo%20POS." target="_blank" rel="noopener noreferrer" class="btn btn-emerald">WhatsApp Now</a>
+        <a href="./contact.html" class="btn btn-secondary">Contact Page</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px;">
+          <img src="./assets/logo.png" alt="Raseedo Logo" class="brand-logo" />
+          <span>Raseedo<span class="brand-sub">Cash Memo &amp; POS Print</span></span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--text-secondary);max-width:340px;">
+          Offline-first retail billing, inventory management, Bluetooth ESC/POS thermal printing, and UPI QR invoicing built with Flutter &amp; SQLite.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          <li><a href="./index.html">App Overview &amp; Features</a></li>
+          <li><a href="./terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./contact.html">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Developer</h4>
+        <ul class="footer-links">
+          <li style="color:var(--text-primary);font-weight:600;font-size:0.9rem;">Anmol Jaisinghani</li>
+          <li><a href="tel:+919685227036">+91 96852 27036</a></li>
+          <li><a href="https://wa.me/919685227036" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li>
+          <li><a href="https://github.com/4nm01j/raseedo-pos" target="_blank" rel="noopener noreferrer">GitHub: 4nm01j/raseedo-pos</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Raseedo POS &bull; Developed by Anmol Jaisinghani</span>
+      <span>MIT License &bull; Built with Flutter &amp; SQLite</span>
+    </div>
+  </div>
+</footer>
+<!-- Screenshot Lightbox -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+  <div class="lightbox-box">
+    <div class="lightbox-top">
+      <span id="lbTitle" class="lightbox-title">Screenshot</span>
+      <button type="button" id="lbClose" class="lightbox-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="Screenshot Preview" />
+    </div>
+    <div class="lightbox-foot">
+      <span id="lbCaption" class="lightbox-caption"></span>
+      <div class="lightbox-nav">
+        <button type="button" id="lbPrev" class="btn btn-secondary" style="padding:7px 12px;min-height:36px;font-size:0.82rem;">Prev</button>
+        <button type="button" id="lbNext" class="btn btn-secondary" style="padding:7px 12px;min-height:36px;font-size:0.82rem;">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-sticky-bar" aria-label="Quick Contact Actions">
+  <a href="tel:+919685227036" class="btn btn-primary">Call Anmol</a>
+  <a href="https://wa.me/919685227036?text=Hello%20Anmol%2C%20I%20would%20like%20to%20know%20more%20about%20Raseedo%20POS." target="_blank" rel="noopener noreferrer" class="btn btn-emerald">WhatsApp</a>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./assets/js/main.js"></script>
+</body>
+</html>
